@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Gauge - Master Your Typing Skills</title>
+    <meta name="description" content="Improve your typing speed and accuracy with Key Gauge - the ultimate interactive typing platform featuring tests, lessons, games, and more.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon">🌙</span>
+    </button>
+
+    <!-- Mobile Menu Toggle -->
+    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="keygauge-logo.png" alt="Key Gauge Logo" class="logo">
+                <div class="brand-text">
+                    <h1>Key<span class="brand-accent">Gauge</span></h1>
+                    <p class="tagline">Master Your Typing</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-section="typing-test">
+                    <span class="nav-icon">⏱️</span>
+                    <span class="nav-text">Typing Test</span>
+                </button>
+                <button class="nav-btn" data-section="typing-practice">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Typing Practice</span>
+                </button>
+                <button class="nav-btn" data-section="typing-lessons">
+                    <span class="nav-icon">🎓</span>
+                    <span class="nav-text">Typing Lessons</span>
+                </button>
+                <button class="nav-btn" data-section="tricky-keys">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-text">Tricky Keys</span>
+                </button>
+                <button class="nav-btn" data-section="typing-benchmark">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Typing Benchmark</span>
+                </button>
+                <button class="nav-btn" data-section="typing-games">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-text">Typing Games</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Typing Test Section -->
+            <section id="typing-test" class="content-section active">
+                <div class="section-header">
+                    <h2>Typing Speed Test</h2>
+                    <p>Test your typing speed and accuracy with our advanced typing test</p>
+                </div>
+
+                <div class="test-controls">
+                    <div class="control-group">
+                        <label for="testDuration">Duration:</label>
+                        <select id="testDuration">
+                            <option value="30">30 seconds</option>
+                            <option value="60" selected>1 minute</option>
+                            <option value="120">2 minutes</option>
+                            <option value="300">5 minutes</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="testDifficulty">Difficulty:</label>
+                        <select id="testDifficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-label">Time</div>
+                        <div class="stat-value" id="timeLeft">60</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="timeProgress"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">WPM</div>
+                        <div class="stat-value" id="wpmValue">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Accuracy</div>
+                        <div class="stat-value" id="accuracyValue">100%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Errors</div>
+                        <div class="stat-value" id="errorsValue">0</div>
+                    </div>
+                </div>
+
+                <div class="typing-area">
+                    <div class="text-display" id="textDisplay"></div>
+                    <textarea 
+                        id="typingInput" 
+                        class="typing-input" 
+                        placeholder="Start typing here..." 
+                        rows="4"
+                        autocomplete="off"
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+
+                <div class="test-actions">
+                    <button id="resetTest" class="btn btn-secondary">Reset Test</button>
+                    <button id="startTest" class="btn btn-primary">Start Test</button>
+                </div>
+
+                <div id="testResults" class="test-results hidden">
+                    <h3>Test Complete!</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">Words Per Minute:</span>
+                            <span class="result-value" id="finalWPM">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Accuracy:</span>
+                            <span class="result-value" id="finalAccuracy">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Errors:</span>
+                            <span class="result-value" id="finalErrors">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Net Speed:</span>
+                            <span class="result-value" id="netSpeed">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typing Practice Section -->
+            <section id="typing-practice" class="content-section">
+                <div class="section-header">
+                    <h2>Typing Practice</h2>
+                    <p>Practice with different text types and improve your skills</p>
+                </div>
+
+                <div class="practice-controls">
+                    <div class="control-group">
+                        <label for="practiceType">Practice Type:</label>
+                        <select id="practiceType">
+                            <option value="quotes">Famous Quotes</option>
+                            <option value="paragraphs">Paragraphs</option>
+                            <option value="technical">Technical Text</option>
+                            <option value="numbers">Numbers & Symbols</option>
+                        </select>
+                    </div>
+                    <button id="newPracticeText" class="btn btn-primary">New Text</button>
+                </div>
+
+                <div class="practice-area">
+                    <div class="practice-text" id="practiceText">
+                        The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet at least once.
+                    </div>
+                    <textarea 
+                        id="practiceInput" 
+                        class="typing-input" 
+                        placeholder="Start typing the text above..." 
+                        rows="4"
+                        autocomplete="off"
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+
+                <div class="practice-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Progress:</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="practiceProgress"></div>
+                        </div>
+                        <span id="practicePercentage">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Current WPM:</span>
+                        <span id="practiceWPM">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy:</span>
+                        <span id="practiceAccuracy">100%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typing Lessons Section -->
+            <section id="typing-lessons" class="content-section">
+                <div class="section-header">
+                    <h2>Typing Lessons</h2>
+                    <p>Learn proper typing technique with structured lessons</p>
+                </div>
+
+                <div class="lessons-grid">
+                    <div class="lesson-card" data-lesson="1">
+                        <div class="lesson-number">01</div>
+                        <h3>Home Row Keys</h3>
+                        <p>Learn the foundation: ASDF JKL;</p>
+                        <div class="lesson-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span>Complete</span>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" data-lesson="2">
+                        <div class="lesson-number">02</div>
+                        <h3>Top Row Keys</h3>
+                        <p>Master QWERTY UIOP keys</p>
+                        <div class="lesson-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span>75% Complete</span>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" data-lesson="3">
+                        <div class="lesson-number">03</div>
+                        <h3>Bottom Row Keys</h3>
+                        <p>Practice ZXCV BNMM keys</p>
+                        <div class="lesson-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                            <span>50% Complete</span>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" data-lesson="4">
+                        <div class="lesson-number">04</div>
+                        <h3>Numbers & Symbols</h3>
+                        <p>Learn number row and symbols</p>
+                        <div class="lesson-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%"></div>
+                            </div>
+                            <span>25% Complete</span>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" data-lesson="5">
+                        <div class="lesson-number">05</div>
+                        <h3>Advanced Punctuation</h3>
+                        <p>Master special characters</p>
+                        <div class="lesson-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" data-lesson="6">
+                        <div class="lesson-number">06</div>
+                        <h3>Speed Building</h3>
+                        <p>Increase your typing speed</p>
+                        <div class="lesson-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span>Locked</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lessonContent" class="lesson-content hidden">
+                    <div class="lesson-header">
+                        <h3 id="lessonTitle">Lesson Title</h3>
+                        <button id="closeLessonBtn" class="btn btn-secondary">← Back to Lessons</button>
+                    </div>
+                    <div class="lesson-text" id="lessonText"></div>
+                    <textarea 
+                        id="lessonInput" 
+                        class="typing-input" 
+                        placeholder="Practice the lesson here..." 
+                        rows="3"
+                        autocomplete="off"
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="lesson-stats">
+                        <span>Accuracy: <span id="lessonAccuracy">100%</span></span>
+                        <span>Speed: <span id="lessonSpeed">0 WPM</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tricky Keys Section -->
+            <section id="tricky-keys" class="content-section">
+                <div class="section-header">
+                    <h2>Tricky Keys Practice</h2>
+                    <p>Master difficult key combinations and improve problem areas</p>
+                </div>
+
+                <div class="tricky-keys-selector">
+                    <button class="key-category-btn active" data-category="common">Common Mistakes</button>
+                    <button class="key-category-btn" data-category="numbers">Numbers</button>
+                    <button class="key-category-btn" data-category="symbols">Symbols</button>
+                    <button class="key-category-btn" data-category="combinations">Key Combinations</button>
+                </div>
+
+                <div class="tricky-practice-area">
+                    <div class="key-display">
+                        <div class="target-keys" id="targetKeys">
+                            <span class="key-highlight">Q</span>
+                            <span class="key-highlight">W</span>
+                            <span class="key-highlight">E</span>
+                            <span class="key-highlight">R</span>
+                        </div>
+                        <div class="key-instruction" id="keyInstruction">
+                            Practice these commonly missed keys. Focus on accuracy over speed.
+                        </div>
+                    </div>
+
+                    <div class="practice-sequence" id="practiceSequence">
+                        QWER QWER QWER QWER WERQ WERQ WERQ WERQ
+                    </div>
+
+                    <textarea 
+                        id="trickyInput" 
+                        class="typing-input" 
+                        placeholder="Type the sequence above..." 
+                        rows="2"
+                        autocomplete="off"
+                        spellcheck="false"
+                    ></textarea>
+
+                    <div class="tricky-stats">
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Accuracy:</span>
+                                <span id="trickyAccuracy">100%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Attempts:</span>
+                                <span id="trickyAttempts">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Errors:</span>
+                                <span id="trickyErrors">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate:</span>
+                                <span id="trickySuccessRate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements">
+                    <h3>Key Mastery Progress</h3>
+                    <div class="achievement-grid">
+                        <div class="achievement-item">
+                            <span class="achievement-key">Q</span>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <span>85%</span>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-key">P</span>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%"></div>
+                                </div>
+                                <span>72%</span>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-key">Z</span>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 90%"></div>
+                                </div>
+                                <span>90%</span>
+                            </div>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-key">;</span>
+                            <div class="achievement-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <span>45%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typing Benchmark Section -->
+            <section id="typing-benchmark" class="content-section">
+                <div class="section-header">
+                    <h2>Typing Benchmark</h2>
+                    <p>Track your progress with standardized typing tests and analytics</p>
+                </div>
+
+                <div class="benchmark-dashboard">
+                    <div class="benchmark-card">
+                        <h3>Current Stats</h3>
+                        <div class="big-stat">
+                            <span class="big-number">72</span>
+                            <span class="big-label">Average WPM</span>
+                        </div>
+                        <div class="stat-list">
+                            <div class="stat-row">
+                                <span>Best WPM:</span>
+                                <span>89</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Average Accuracy:</span>
+                                <span>94.2%</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Tests Taken:</span>
+                                <span>147</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-card">
+                        <h3>Progress Chart</h3>
+                        <div class="chart-container">
+                            <canvas id="progressChart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-card">
+                        <h3>Skill Level</h3>
+                        <div class="skill-level">
+                            <div class="skill-indicator">
+                                <div class="skill-bar">
+                                    <div class="skill-fill" style="width: 75%"></div>
+                                </div>
+                                <span class="skill-text">Advanced Typist</span>
+                            </div>
+                            <div class="skill-breakdown">
+                                <div class="skill-item">
+                                    <span>Speed:</span>
+                                    <div class="skill-mini-bar">
+                                        <div class="skill-mini-fill" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <span>Accuracy:</span>
+                                    <div class="skill-mini-bar">
+                                        <div class="skill-mini-fill" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <span>Consistency:</span>
+                                    <div class="skill-mini-bar">
+                                        <div class="skill-mini-fill" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benchmark-tests">
+                    <h3>Standard Tests</h3>
+                    <div class="test-buttons">
+                        <button class="test-btn" data-test="standard">
+                            <span class="test-icon">📝</span>
+                            <div class="test-info">
+                                <h4>Standard Test</h4>
+                                <p>1-5 minute typing test</p>
+                            </div>
+                        </button>
+                        <button class="test-btn" data-test="professional">
+                            <span class="test-icon">💼</span>
+                            <div class="test-info">
+                                <h4>Professional Test</h4>
+                                <p>Business document typing</p>
+                            </div>
+                        </button>
+                        <button class="test-btn" data-test="programming">
+                            <span class="test-icon">💻</span>
+                            <div class="test-info">
+                                <h4>Programming Test</h4>
+                                <p>Code and syntax typing</p>
+                            </div>
+                        </button>
+                        <button class="test-btn" data-test="multilingual">
+                            <span class="test-icon">🌍</span>
+                            <div class="test-info">
+                                <h4>Multilingual Test</h4>
+                                <p>Different languages</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-tests">
+                    <h3>Recent Test Results</h3>
+                    <div class="test-history">
+                        <div class="history-item">
+                            <div class="history-date">Today, 2:30 PM</div>
+                            <div class="history-stats">
+                                <span>89 WPM</span>
+                                <span>96% Accuracy</span>
+                                <span>2 Errors</span>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">Yesterday, 9:15 AM</div>
+                            <div class="history-stats">
+                                <span>75 WPM</span>
+                                <span>92% Accuracy</span>
+                                <span>5 Errors</span>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">Dec 10, 4:45 PM</div>
+                            <div class="history-stats">
+                                <span>82 WPM</span>
+                                <span>94% Accuracy</span>
+                                <span>3 Errors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Typing Games Section -->
+            <section id="typing-games" class="content-section">
+                <div class="section-header">
+                    <h2>Typing Games</h2>
+                    <p>Have fun while improving your typing skills with interactive games</p>
+                </div>
+
+                <div class="games-grid">
+                    <div class="game-card" data-game="word-rush">
+                        <div class="game-icon">⚡</div>
+                        <h3>Word Rush</h3>
+                        <p>Type words as fast as possible before time runs out</p>
+                        <div class="game-stats">
+                            <span>Best Score: 2,450</span>
+                            <span>Times Played: 23</span>
+                        </div>
+                        <button class="play-btn">Play Game</button>
+                    </div>
+
+                    <div class="game-card" data-game="typing-race">
+                        <div class="game-icon">🏁</div>
+                        <h3>Typing Race</h3>
+                        <p>Race against the clock in this speed typing challenge</p>
+                        <div class="game-stats">
+                            <span>Best Time: 45s</span>
+                            <span>Times Played: 15</span>
+                        </div>
+                        <button class="play-btn">Play Game</button>
+                    </div>
+
+                    <div class="game-card" data-game="zombie-type">
+                        <div class="game-icon">🧟</div>
+                        <h3>Zombie Type</h3>
+                        <p>Defend yourself by typing words to defeat zombies</p>
+                        <div class="game-stats">
+                            <span>Highest Wave: 12</span>
+                            <span>Times Played: 8</span>
+                        </div>
+                        <button class="play-btn">Play Game</button>
+                    </div>
+
+                    <div class="game-card" data-game="letter-fall">
+                        <div class="game-icon">🔤</div>
+                        <h3>Letter Fall</h3>
+                        <p>Type falling letters before they hit the ground</p>
+                        <div class="game-stats">
+                            <span>Best Score: 1,890</span>
+                            <span>Times Played: 31</span>
+                        </div>
+                        <button class="play-btn">Play Game</button>
+                    </div>
+                </div>
+
+                <!-- Game Play Area -->
+                <div id="gamePlayArea" class="game-play-area hidden">
+                    <div class="game-header">
+                        <h3 id="currentGameTitle">Game Title</h3>
+                        <div class="game-controls">
+                            <button id="pauseGame" class="btn btn-secondary">Pause</button>
+                            <button id="exitGame" class="btn btn-secondary">Exit Game</button>
+                        </div>
+                    </div>
+
+                    <div class="game-stats-bar">
+                        <div class="game-stat">
+                            <span class="stat-label">Score:</span>
+                            <span id="gameScore">0</span>
+                        </div>
+                        <div class="game-stat">
+                            <span class="stat-label">Level:</span>
+                            <span id="gameLevel">1</span>
+                        </div>
+                        <div class="game-stat">
+                            <span class="stat-label">Lives:</span>
+                            <span id="gameLives">3</span>
+                        </div>
+                        <div class="game-stat">
+                            <span class="stat-label">Time:</span>
+                            <span id="gameTime">60</span>
+                        </div>
+                    </div>
+
+                    <div class="game-area" id="gameArea">
+                        <!-- Game content will be dynamically loaded here -->
+                        <div class="game-word" id="gameWord">TYPE THIS WORD</div>
+                        <input 
+                            type="text" 
+                            id="gameInput" 
+                            class="game-input" 
+                            placeholder="Type here..."
+                            autocomplete="off"
+                            autocapitalize="off"
+                            spellcheck="false"
+                        >
+                    </div>
+
+                    <div id="gameResults" class="game-results hidden">
+                        <h3>Game Over!</h3>
+                        <div class="final-score">
+                            <span>Final Score: <span id="finalGameScore">0</span></span>
+                        </div>
+                        <div class="game-achievements">
+                            <div class="achievement">🏆 New High Score!</div>
+                            <div class="achievement">⚡ Speed Demon</div>
+                        </div>
+                        <button id="playAgain" class="btn btn-primary">Play Again</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
